@@ -17,9 +17,9 @@ describe('PokemonsService', () => {
     expect(service).toBeDefined();
   });
 
-  it('should create a pokemon', () => {
+  it('should create a pokemon', async () => {
     const data = { name: 'pikachu', type: 'electric' };
-    const result = service.create(data);
+    const result = await service.create(data);
 
     expect(result).toBe(
       `This action adds a new pokemon with name ${data.name}`,
