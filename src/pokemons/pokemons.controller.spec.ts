@@ -120,4 +120,18 @@ describe('PokemonsController', () => {
     // eslint-disable-next-line @typescript-eslint/unbound-method
     expect(service.remove).toHaveBeenCalledWith(+id);
   });
+
+  it('should have called the service method (create)', async () => {
+    /* integration test (much like findAll from above) */
+    const createPokemonDto = { name: 'pikachu', type: 'electric' };
+
+    // https://jestjs.io/docs/jest-object#jestspyonobject-methodname
+    // this calls the real/original implementation of `service.create()`
+    jest.spyOn(service, 'create');
+
+    await controller.create(createPokemonDto);
+
+    // eslint-disable-next-line @typescript-eslint/unbound-method
+    expect(service.create).toHaveBeenCalledWith(createPokemonDto);
+  });
 });
